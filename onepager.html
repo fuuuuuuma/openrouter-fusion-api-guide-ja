@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>【大枠・ダミー】1枚資料（縦スクロール・図解リッチ）— AIエージェント/Kawaru theme</title>
+<title>OpenRouter Fusion API 徹底解説 — 1枚まとめ（Fable級を約半額で出す合議型AI）</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   /* ===== セマンティックトークン（テーマはこの :root 値だけ差し替え）===== */
@@ -58,6 +58,14 @@
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;}
   .imgbox{border:2px dashed var(--brand-line);border-radius:12px;background:var(--brand-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--brand-deep);font-weight:700;text-align:center;padding:18px;min-height:170px;}
   .imgbox .ic{font-size:28px;margin-bottom:6px;} .imgbox small{display:block;color:var(--ink-mid);font-weight:500;font-size:11.5px;margin-top:4px;}
+  /* 図解: パネル合議ダイアグラム */
+  .diagram{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:18px;min-height:170px;}
+  .dgram-q{background:var(--ink);color:#fff;font-family:var(--head);font-weight:900;font-size:13px;border-radius:9px;padding:8px 14px;}
+  .dgram-line{width:2px;height:12px;background:var(--brand-line);}
+  .dgram-panel{display:flex;gap:8px;}
+  .dgram-panel .m{background:var(--paper);border:1.5px solid var(--brand);border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--brand-deep);}
+  .dgram-judge{background:var(--accent-soft);border:2px solid var(--accent-deep);color:var(--accent-deep);font-family:var(--head);font-weight:900;font-size:12px;border-radius:9px;padding:8px 14px;text-align:center;}
+  .dgram-out{background:var(--brand);color:#fff;font-family:var(--head);font-weight:900;font-size:13px;border-radius:9px;padding:8px 16px;}
   /* flow */
   .flow{display:flex;align-items:stretch;gap:0;}
   .flow .step{flex:1;background:var(--bg);border:1.5px solid var(--line);border-top:4px solid var(--brand);border-radius:10px;padding:13px 9px;text-align:center;}
@@ -97,7 +105,7 @@
   .price{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
   .price .p{background:var(--bg);border:1.5px solid var(--line);border-radius:13px;padding:18px 15px;text-align:center;}
   .price .p.best{border:2px solid var(--accent);position:relative;background:var(--paper);}
-  .price .p.best::before{content:'人気';position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--ink);font-family:var(--head);font-weight:900;font-size:11px;border-radius:999px;padding:2px 12px;}
+  .price .p.best::before{content:'目安';position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--ink);font-family:var(--head);font-weight:900;font-size:11px;border-radius:999px;padding:2px 12px;}
   .price .p .name{font-family:var(--head);font-weight:900;font-size:15px;color:var(--ink);}
   .price .p .amt{font-family:var(--head);font-size:28px;font-weight:900;color:var(--brand-deep);margin:6px 0;} .price .p .amt small{font-size:12px;color:var(--ink-sub);}
   .price .p ul{list-style:none;text-align:left;margin-top:8px;} .price .p li{font-size:12px;color:var(--ink-mid);padding:4px 0 4px 18px;position:relative;}
@@ -157,187 +165,202 @@
 </svg>
 
 <div class="doc">
-  <div class="draft-tag">大枠プレビュー / ダミー文 / 1枚資料（縦スクロール・図解リッチ）/ AIエージェント・Kawaru theme</div>
 
   <div class="hero">
     <span class="coin"></span>
     <div class="chan"><svg width="132" height="30" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
     <div class="eyebrow">ONE-PAGE GUIDE</div>
-    <h1><span class="hl">〇〇</span> 徹底解説<br>1ページでわかる完全ガイド</h1>
-    <p class="sub">〇〇って結局なに？ 何ができて、どう実務に活かすのか——この1ページに全体像・比較・使い方・活用例まで詰め込みました。（ダミー）</p>
-    <div class="meta"><span class="k">2026年版</span><span>初心者向け</span><span>所要10分</span><span>図解・比較表つき</span><span>出典つき（予定）</span></div>
+    <h1><span class="hl">OpenRouter Fusion API</span> 徹底解説<br>1ページでわかる“合議型AI”</h1>
+    <p class="sub">1回の質問を複数モデルに投げ、審査役が合議して1つの答えにまとめる新機能。導入・Skills・最適な組み合わせまで、この1ページに凝縮。</p>
+    <div class="meta"><span class="k">2026年版</span><span>初心者向け</span><span>所要10分</span><span>図解・比較表つき</span><span>確度マーク付き</span></div>
   </div>
 
   <div class="tocbar">
-    <a href="#s1">① とは／全体像</a><a href="#s2">② なぜ今</a><a href="#s3">③ 3本柱</a><a href="#s4">④ 比較</a>
-    <a href="#s5">⑤ 料金・機能</a><a href="#s6">⑥ 使い方</a><a href="#s7">⑦ 事例・活用例</a><a href="#s8">⑧ FAQ・注意</a>
+    <a href="#s1">① とは／全体像</a><a href="#s2">② なぜ今</a><a href="#s3">③ 3本柱</a><a href="#s4">④ 比較・ベンチ</a>
+    <a href="#s5">⑤ 料金・機能</a><a href="#s6">⑥ 導入・使い方</a><a href="#s7">⑦ Skills・組み合わせ</a><a href="#s8">⑧ FAQ・向き不向き</a>
   </div>
 
   <!-- TL;DR -->
   <section>
     <div class="sec-h"><div class="no">!</div><h2>まず3行で</h2></div>
     <div class="tldr">
-      <div class="t"><div class="k">POINT 1</div><p>〇〇は △△ を自動でやってくれる新ツール（ダミー）</p></div>
-      <div class="t"><div class="k">POINT 2</div><p>設定いらず、話しかけるだけで □□ が進む（ダミー）</p></div>
-      <div class="t"><div class="k">POINT 3</div><p>無料で試せて、慣れたら本格活用まで（ダミー）</p></div>
+      <div class="t"><div class="k">POINT 1</div><p>複数AIに同時に投げ、審査役が合議して1つの答えにまとめる ✅</p></div>
+      <div class="t"><div class="k">POINT 2</div><p>合議は単体超え。安いモデル3枚でも“約半額”で近フロンティア 🔶</p></div>
+      <div class="t"><div class="k">POINT 3</div><p>使い方は model を openrouter/fusion にするだけ ✅</p></div>
     </div>
     <div class="secsub">こんな悩み、ありませんか？</div>
-    <ul class="bullets"><li>やることが多すぎて作業に追われている（ダミー）</li><li>新しく始めたいが何からか分からない</li><li>ツールが難しそうで使えていない</li></ul>
+    <ul class="bullets"><li>頼みの“最強モデル”が終わると聞いて次が不安</li><li>1モデルだと答えの偏り・抜け漏れが心配</li><li>最高級モデルは高くて毎回は使えない</li></ul>
   </section>
 
   <!-- 1 とは + 全体像 -->
   <section id="s1">
-    <div class="sec-h"><div class="no">1</div><h2>〇〇とは？／全体像</h2></div>
+    <div class="sec-h"><div class="no">1</div><h2>Fusion とは？／全体像</h2></div>
     <div class="row2">
-      <div><p class="body">〇〇は、ひとことで言うと <span class="hl">「△△を任せられる相棒」</span>。これまで手作業だった □□ を、お願いするだけで進めてくれます。料理でいえば「材料を渡してメニューを伝えるだけ」の感覚です。（ダミー本文）</p></div>
-      <div class="imgbox"><div class="ic">🖼️</div>〇〇の画面イメージ<small>本番は公式スクショ／図解を配置</small></div>
+      <div><p class="body">Fusion は、ひとことで言うと <span class="hl">「複数のAIに同時に相談して、まとめ役が1つの答えにする」</span>仕組み。会議でいえば「1人に聞く」より「3人に聞いて議事録を取る」イメージです。一致点・対立点・盲点まで整理してから結論を書きます。✅</p>
+        <p class="note">パネル各モデルはWeb検索/取得を有効にして並列で回答 ✅</p></div>
+      <div class="diagram">
+        <div class="dgram-q">あなたの質問</div>
+        <div class="dgram-line"></div>
+        <div class="dgram-panel"><div class="m">モデルA</div><div class="m">モデルB</div><div class="m">モデルC</div></div>
+        <div class="dgram-line"></div>
+        <div class="dgram-judge">審査役(judge)が比較<br>一致/矛盾/盲点</div>
+        <div class="dgram-line"></div>
+        <div class="dgram-out">1つの最終回答</div>
+      </div>
     </div>
     <div class="secsub">処理の流れ</div>
     <div class="flow">
-      <div class="step"><div class="t">① 伝える</div><div class="d">言葉でお願い</div></div><div class="arrow">→</div>
-      <div class="step"><div class="t">② 処理</div><div class="d">△△を自動実行</div></div><div class="arrow">→</div>
-      <div class="step"><div class="t">③ 受け取る</div><div class="d">成果物が返る</div></div><div class="arrow">→</div>
-      <div class="step"><div class="t">④ 活かす</div><div class="d">仕事・実務へ</div></div>
+      <div class="step"><div class="t">① 判断</div><div class="d">合議が要るか自動判断</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">② パネル並列</div><div class="d">1〜8枚が同時回答</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">③ 審査</div><div class="d">judgeがJSONで整理</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">④ 最終回答</div><div class="d">分析を踏まえ執筆</div></div>
     </div>
-    <p class="note" style="margin-top:10px;">※ 図はダミー。本番は公式の処理フロー／アーキテクチャに差し替え</p>
+    <p class="note" style="margin-top:10px;">審査役は答えを“混ぜる”のでなく“比較”する ✅</p>
   </section>
 
   <!-- 2 なぜ今 -->
   <section id="s2">
-    <div class="sec-h"><div class="no">2</div><h2>なぜ今 〇〇 なのか</h2></div>
+    <div class="sec-h"><div class="no">2</div><h2>なぜ今 “合議” なのか</h2></div>
     <div class="stats">
-      <div class="stat"><div class="n">〇〇<small>万</small></div><div class="u">ユーザー数（ダミー）</div><div class="l">急拡大 ⚠️未確認</div></div>
-      <div class="stat"><div class="n">〇<small>倍</small></div><div class="u">作業時間の短縮</div><div class="l">体感ベース</div></div>
-      <div class="stat"><div class="n">無料<small>〜</small></div><div class="u">はじめやすさ</div><div class="l">まず試せる</div></div>
+      <div class="stat"><div class="n">69.0<small>%</small></div><div class="u">Fable5+GPT5.5 のDRACO 🔶</div><div class="l">単体Fable5(65.3%)超え</div></div>
+      <div class="stat"><div class="n">約半<small>額</small></div><div class="u">Budgetパネル 🔶</div><div class="l">近フロンティアを安く</div></div>
+      <div class="stat"><div class="n">Web<small>内蔵</small></div><div class="u">検索/取得 ✅</div><div class="l">最新リサーチに強い</div></div>
     </div>
-    <p class="note" style="margin-top:10px;">※ 数字はすべてダミー。本番は出典付きの確定値のみ断定で記載</p>
+    <p class="note" style="margin-top:10px;">🔶 ベンチは公開値（外部記事経由）。背景：「最強1モデルに頼る」路線の代替として注目。最終確認は公式で</p>
   </section>
 
   <!-- 3 3本柱 -->
   <section id="s3">
     <div class="sec-h"><div class="no">3</div><h2>何がすごいのか（3本柱）</h2></div>
     <div class="cards">
-      <div class="c"><div class="pin">1</div><h3>△△が自動</h3><p>ダミー説明。要点を2〜3行で。</p><p class="mark">✅ 公式確認済み</p></div>
-      <div class="c accent"><div class="pin">2</div><h3>□□がかんたん</h3><p>ダミー説明。要点を2〜3行で。</p><p class="mark">🔶 一次情報あり</p></div>
-      <div class="c"><div class="pin">3</div><h3>×× に広がる</h3><p>ダミー説明。要点を2〜3行で。</p><p class="mark">✅ 公式確認済み</p></div>
+      <div class="c"><div class="pin">1</div><h3>合議で底上げ</h3><p>賢さをモデル選びでなく“統合”で。同じモデル2枚でも伸びる。</p><p class="mark">🔶 ベンチ確認</p></div>
+      <div class="c accent"><div class="pin">2</div><h3>約半額で近フロンティア</h3><p>安いモデル中心でも高精度。コスパで賢さを取りに行ける。</p><p class="mark">🔶 ベンチ確認</p></div>
+      <div class="c"><div class="pin">3</div><h3>Web検索が内蔵</h3><p>パネル各モデルが検索/取得しながら回答。調査に強い。</p><p class="mark">✅ 公式確認済み</p></div>
     </div>
-    <div class="secsub">導入前 → 導入後</div>
+    <div class="secsub">単体モデル → Fusion（合議）</div>
     <div class="ba">
-      <div class="panel before"><span class="tag">Before</span><ul><li>手作業で時間がかかる（ダミー）</li><li>属人化して回らない</li><li>始めるハードルが高い</li></ul></div>
+      <div class="panel before"><span class="tag">単体モデル</span><ul><li>1視点に依存・偏りやすい</li><li>抜け漏れに気づきにくい</li><li>最高精度は高級モデル頼み</li></ul></div>
       <div class="mid">→</div>
-      <div class="panel after"><span class="tag">After</span><ul><li>頼むだけで進む（ダミー）</li><li>仕組み化できる</li><li>無料で今日から</li></ul></div>
+      <div class="panel after"><span class="tag">Fusion（合議）</span><ul><li>一致/矛盾/盲点を可視化</li><li>安いモデルでも底上げ</li><li>最終確認に強い</li></ul></div>
     </div>
   </section>
 
-  <!-- 4 比較 -->
+  <!-- 4 比較・ベンチ -->
   <section id="s4">
-    <div class="sec-h"><div class="no">4</div><h2>従来・競合との違い</h2></div>
-    <div class="secsub">従来のやり方との違い</div>
-    <table class="cmp"><thead><tr><th>観点</th><th>〇〇</th><th>従来のやり方</th></tr></thead>
-      <tbody><tr><td>むずかしさ</td><td class="yes">かんたん</td><td class="no">むずかしい</td></tr>
-      <tr><td>かかる時間</td><td class="yes">短い</td><td class="no">長い</td></tr>
-      <tr><td>はじめやすさ</td><td class="yes">無料〜</td><td class="no">初期コスト大</td></tr></tbody></table>
-    <div class="secsub">競合マトリクス</div>
-    <table class="cmp"><thead><tr><th>機能</th><th>〇〇</th><th>競合A</th><th>競合B</th><th>競合C</th></tr></thead>
-      <tbody><tr><td>日本語対応</td><td class="yes">◎</td><td>○</td><td class="no">△</td><td>○</td></tr>
-      <tr><td>料金（ダミー）</td><td class="yes">無料〜</td><td>$XX</td><td>$XX</td><td class="no">$XX</td></tr>
-      <tr><td>学習コスト</td><td class="yes">低</td><td>中</td><td class="no">高</td><td>中</td></tr>
-      <tr><td>自動化</td><td class="yes">◎</td><td class="no">×</td><td>○</td><td>○</td></tr></tbody></table>
-    <p class="note">※ 表はすべてダミー。本番は出典付きの数値に差し替え</p>
+    <div class="sec-h"><div class="no">4</div><h2>単体との違い・ベンチ</h2></div>
+    <div class="secsub">単体モデルとの違い</div>
+    <table class="cmp"><thead><tr><th>観点</th><th>Fusion（合議）</th><th>単体モデル</th></tr></thead>
+      <tbody><tr><td>視点の数</td><td class="yes">複数（1〜8枚）</td><td class="no">1つ</td></tr>
+      <tr><td>抜け漏れ対策</td><td class="yes">盲点を明示</td><td class="no">気づきにくい</td></tr>
+      <tr><td>コスト</td><td class="no">人数分（足し算）</td><td class="yes">1回分</td></tr>
+      <tr><td>速さ</td><td class="no">やや遅い</td><td class="yes">速い</td></tr></tbody></table>
+    <div class="secsub">ベンチ（DRACO）🔶</div>
+    <table class="cmp"><thead><tr><th>構成</th><th>DRACO</th><th>種別</th></tr></thead>
+      <tbody><tr><td>Fable5 + GPT-5.5</td><td class="yes">69.0%</td><td>合議</td></tr>
+      <tr><td>Budget 3枚（安い）</td><td class="yes">64.7%</td><td>約半額</td></tr>
+      <tr><td>Fable5（単体）</td><td>65.3%</td><td>単体</td></tr>
+      <tr><td>Opus4.8（単体）</td><td class="no">58.8%</td><td>単体</td></tr></tbody></table>
+    <p class="note">🔶 公開値（外部記事経由）。特定ベンチの結果＝自分のタスクで再現とは限らない</p>
   </section>
 
   <!-- 5 料金・機能 -->
   <section id="s5">
     <div class="sec-h"><div class="no">5</div><h2>料金とできること</h2></div>
+    <p class="body">料金の基本は <span class="hl">「1リクエスト＝裏で走った推論の合計」</span>。単体のように1回分では課金されません。✅</p>
     <div class="price">
-      <div class="p"><div class="name">無料</div><div class="amt">¥0</div><ul><li>基本機能（ダミー）</li><li>お試しに最適</li></ul></div>
-      <div class="p best"><div class="name">スタンダード</div><div class="amt">¥XX<small>/月</small></div><ul><li>制限解除（ダミー）</li><li>本格利用向け</li><li>サポート</li></ul></div>
-      <div class="p"><div class="name">プロ</div><div class="amt">¥XX<small>/月</small></div><ul><li>全機能（ダミー）</li><li>チーム利用</li></ul></div>
+      <div class="p"><div class="name">単体モデル</div><div class="amt">×1<small>基準</small></div><ul><li>1回分の課金</li><li>軽い処理向け</li></ul></div>
+      <div class="p best"><div class="name">Fusion 3枚</div><div class="amt">×4〜5<small>目安</small></div><ul><li>公式ドキュメントの目安 ✅</li><li>枚数にほぼ比例</li></ul></div>
+      <div class="p"><div class="name">Budget</div><div class="amt">約半額<small>※高級比</small></div><ul><li>安いモデル中心 🔶</li><li>量をこなす用途</li></ul></div>
     </div>
+    <p class="note" style="margin-top:8px;">※ 外部記事は「Quality構成で約3倍」とする記述も 🔶。実額は自分の構成で実測を</p>
     <div class="secsub">できること一覧</div>
     <div class="feat">
-      <div class="f"><div class="ic">①</div><b>機能A</b><span>ダミー</span></div><div class="f"><div class="ic">②</div><b>機能B</b><span>ダミー</span></div>
-      <div class="f"><div class="ic">③</div><b>機能C</b><span>ダミー</span></div><div class="f"><div class="ic">④</div><b>機能D</b><span>ダミー</span></div>
-      <div class="f"><div class="ic">⑤</div><b>機能E</b><span>ダミー</span></div><div class="f"><div class="ic">⑥</div><b>機能F</b><span>ダミー</span></div>
-      <div class="f"><div class="ic">⑦</div><b>機能G</b><span>ダミー</span></div><div class="f"><div class="ic">⑧</div><b>機能H</b><span>ダミー</span></div>
+      <div class="f"><div class="ic">合</div><b>複数モデル合議</b><span>1〜8枚 ✅</span></div><div class="f"><div class="ic">審</div><b>審査役の指定</b><span>judge上書き ✅</span></div>
+      <div class="f"><div class="ic">検</div><b>Web検索/取得</b><span>全員に内蔵 ✅</span></div><div class="f"><div class="ic">整</div><b>構造化分析</b><span>一致/矛盾JSON ✅</span></div>
+      <div class="f"><div class="ic">設</div><b>プリセット</b><span>high/budget ✅</span></div><div class="f"><div class="ic">制</div><b>ツール回数</b><span>1〜16(既定8) ✅</span></div>
+      <div class="f"><div class="ic">自</div><b>自動起動</b><span>必要時だけ ✅</span></div><div class="f"><div class="ic">守</div><b>再帰禁止</b><span>入れ子防止 ✅</span></div>
     </div>
-    <p class="note" style="margin-top:10px;">※ 価格はすべてダミー。本番は公式の確定価格に差し替え</p>
   </section>
 
-  <!-- 6 使い方 -->
+  <!-- 6 導入・使い方 -->
   <section id="s6">
-    <div class="sec-h"><div class="no">6</div><h2>使い方（初心者基準）</h2></div>
+    <div class="sec-h"><div class="no">6</div><h2>導入・使い方（初心者基準）</h2></div>
     <div class="flow">
-      <div class="step"><div class="t">① 登録</div><div class="d">無料で開始</div></div><div class="arrow">→</div>
-      <div class="step"><div class="t">② 話す</div><div class="d">やりたいことを</div></div><div class="arrow">→</div>
-      <div class="step"><div class="t">③ 受取</div><div class="d">成果物確認</div></div><div class="arrow">→</div>
-      <div class="step"><div class="t">④ 仕組み化</div><div class="d">繰り返しを任せる</div></div>
+      <div class="step"><div class="t">① 登録</div><div class="d">OpenRouter</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">② キー作成</div><div class="d">Keys→Create</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">③ model変更</div><div class="d">openrouter/fusion</div></div><div class="arrow">→</div>
+      <div class="step"><div class="t">④ 投げる</div><div class="d">plugins:fusion</div></div>
     </div>
     <div class="secsub">こんな悩み → こう頼むだけ</div>
     <ul class="map">
-      <li><span class="q">「資料を作るのが大変」</span><span class="ar">→</span><span class="a">「〇〇に △△ をお願い」（ダミー）</span></li>
-      <li><span class="q">「毎回の作業が面倒」</span><span class="ar">→</span><span class="a">「□□ を覚えさせて任せる」</span></li>
-      <li><span class="q">「何から始めれば？」</span><span class="ar">→</span><span class="a">まず「××」と話しかける</span></li>
+      <li><span class="q">「調べ物の抜け漏れが怖い」</span><span class="ar">→</span><span class="a">「一致点と割れた点を分けて整理して」</span></li>
+      <li><span class="q">「技術選定で迷う」</span><span class="ar">→</span><span class="a">「AとBを3観点で比較、反対意見も」</span></li>
+      <li><span class="q">「自分の案の穴を知りたい」</span><span class="ar">→</span><span class="a">「複数視点で盲点を洗い出して」</span></li>
     </ul>
-    <div class="secsub">すぐ試せるプロンプト</div>
-    <div class="prompt"><span class="cm"># コピペで試せる例（ダミー）</span><br><span class="c">&gt;</span> 〇〇について、初心者向けに △△ を作って。□□ は×× で。</div>
-    <div class="secsub">実践ステップ</div>
+    <div class="secsub">最小コード（curl）</div>
+    <div class="prompt"><span class="cm"># model を変えて plugins に fusion を足すだけ ✅</span><br>curl https://openrouter.ai/api/v1/chat/completions \<br>&nbsp;&nbsp;-H <span class="c">"Authorization: Bearer $OPENROUTER_API_KEY"</span> \<br>&nbsp;&nbsp;-d '{ <span class="c">"model":"openrouter/fusion"</span>, "messages":[...],<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">"plugins":[{"id":"fusion"}]</span> }'</div>
+    <div class="secsub">AIに渡せば設定を代行</div>
     <ul class="steps">
-      <li><span class="n">1</span>無料登録して、まず触ってみる（ダミー）</li>
-      <li><span class="n">2</span>小さなタスクを1つ頼んでみる</li>
-      <li><span class="n">3</span>うまくいったやり方を「型」として保存</li>
-      <li><span class="n">4</span>型を増やして作業をまるごと任せる</li>
+      <li><span class="n">1</span>「OpenAI互換／base_url＝/api/v1」と前提を伝える</li>
+      <li><span class="n">2</span>「鍵は環境変数 OPENROUTER_API_KEY、直書き禁止」</li>
+      <li><span class="n">3</span>「model＝openrouter/fusion、plugins に fusion」</li>
+      <li><span class="n">4</span>「.env.example / .gitignore / 薄いクライアント関数 / 最小サンプルを作って」</li>
     </ul>
   </section>
 
-  <!-- 7 事例・活用例 -->
+  <!-- 7 Skills・組み合わせ -->
   <section id="s7">
-    <div class="sec-h"><div class="no">7</div><h2>ユースケースと活用例</h2></div>
-    <div class="cards">
-      <div class="c"><div class="pin">💼</div><h3>実務</h3><p>ダミー: こう使って、こう変わった。</p></div>
-      <div class="c"><div class="pin">⚙️</div><h3>業務改善</h3><p>ダミー: 定型業務を任せて時間を作る。</p></div>
-      <div class="c"><div class="pin">📣</div><h3>発信</h3><p>ダミー: 下書き→編集→発信を効率化。</p></div>
-    </div>
-    <div class="secsub">活用までの流れ</div>
+    <div class="sec-h"><div class="no">7</div><h2>Skills集・組み合わせ集</h2></div>
+    <div class="secsub">用途別 Skills（こう頼むだけ）</div>
+    <table class="cmp"><thead><tr><th>悩み</th><th>こう頼む</th><th>理由</th></tr></thead>
+      <tbody><tr><td>抜け漏れ防止</td><td class="yes">一致/割れ/盲点で整理して</td><td>consensus等を返す ✅</td></tr>
+      <tr><td>技術選定</td><td class="yes">3観点で比較・両論併記</td><td>比較対照が本命 ✅</td></tr>
+      <tr><td>原稿の穴つぶし</td><td class="yes">複数視点でレビュー＋裏取り</td><td>全員がWeb検索 ✅</td></tr>
+      <tr><td>最終確認</td><td class="yes">反対根拠を出してから判断</td><td>高リスク判断向き ✅</td></tr></tbody></table>
+    <div class="secsub">組み合わせ① プリセット</div>
+    <table class="cmp"><thead><tr><th>プリセット</th><th>性格</th><th>用途</th></tr></thead>
+      <tbody><tr><td>general-high</td><td class="yes">全方位で最強クラス</td><td>正確さ最優先 ✅</td></tr>
+      <tr><td>general-budget</td><td>安いパネル＋まとめ役</td><td>コスパ重視 ✅</td></tr>
+      <tr><td>（省略時）</td><td>Quality3枚が既定</td><td>Opus/GPT/Gemini Pro ✅</td></tr></tbody></table>
+    <div class="secsub">組み合わせ② 設計原則</div>
     <div class="cycle">
-      <div class="node"><b>① 作る</b><span>成果物（ダミー）</span></div><span class="ar">→</span>
-      <div class="node"><b>② 届ける</b><span>発信・提供</span></div><span class="ar">→</span>
-      <div class="node"><b>③ 展開</b><span>応用・実践へ</span></div><span class="ar">↻</span>
-      <div class="node"><b>④ 再投資</b><span>仕組み強化</span></div>
+      <div class="node"><b>① 正確さ要</b><span>枚数↑/強モデル ✅</span></div><span class="ar">→</span>
+      <div class="node"><b>② 量こなす</b><span>Budget 🔶</span></div><span class="ar">→</span>
+      <div class="node"><b>③ まず試す</b><span>同モデル2枚でも 🔶</span></div><span class="ar">↻</span>
+      <div class="node"><b>④ 実測</b><span>コスト確認</span></div>
     </div>
-    <p class="note" style="margin-top:10px;">⚠️ 具体的な数値は出典付きで明示（誇張しない）。出典が取れない数字は書かない</p>
-    <div class="secsub">もう一歩進んだ使い方</div>
-    <ul class="checks"><li>複数タスクを「型」にして連結（発展）</li><li>他ツールと組み合わせて自動化を広げる</li><li>チームで共有して仕組みにする</li></ul>
+    <p class="note" style="margin-top:10px;">⚠️ 用途別（コード/翻訳/リサーチ）の具体パネルは本資料の提案＝要検証</p>
   </section>
 
-  <!-- 8 FAQ・注意 -->
+  <!-- 8 FAQ・向き不向き -->
   <section id="s8">
-    <div class="sec-h"><div class="no">8</div><h2>FAQ・注意点</h2></div>
+    <div class="sec-h"><div class="no">8</div><h2>FAQ・向き不向き</h2></div>
     <div class="faq">
-      <div class="qa"><div class="q">初心者でも使えますか？</div><div class="a">はい、専門知識は不要です（ダミー）</div></div>
-      <div class="qa"><div class="q">無料でどこまで？</div><div class="a">基本機能は無料で試せます（本番は確定情報）</div></div>
-      <div class="qa"><div class="q">本当に効果がありますか？</div><div class="a">使い方しだい。断定はできません（誇張・保証禁止）</div></div>
+      <div class="qa"><div class="q">既存コードを大きく変える？</div><div class="a">いいえ。model を変え plugins を足すだけ ✅</div></div>
+      <div class="qa"><div class="q">どのモデルを選べばいい？</div><div class="a">迷ったら preset（high/budget）に任せればOK ✅</div></div>
+      <div class="qa"><div class="q">毎回合議させると高くない？</div><div class="a">人数分かかる。重要な仕事に絞り軽い処理は単体で 🔶</div></div>
+    </div>
+    <div class="secsub">向いている／注意したい場面</div>
+    <div class="ba">
+      <div class="panel after"><span class="tag">向いている</span><ul><li>調査・DD・要約の正確さ重視</li><li>技術/法務の比較・最終確認</li><li>間違いのコストが高い判断</li></ul></div>
+      <div class="mid">／</div>
+      <div class="panel before"><span class="tag">注意</span><ul><li>コストが人数分（軽い処理は単体）</li><li>単体より待ち時間が長め</li><li>ベンチ＝自分のタスクでない・要実測</li></ul></div>
     </div>
     <div class="secsub">これからの流れ</div>
     <div class="timeline">
-      <div class="row"><span class="tbadge">今</span><div><b>まず触る</b><p>無料で試して感覚をつかむ（ダミー）</p></div></div>
-      <div class="row"><span class="tbadge">1週間</span><div><b>型を作る</b><p>うまくいったやり方を保存</p></div></div>
-      <div class="row"><span class="tbadge">1か月</span><div><b>仕組み化</b><p>繰り返しを任せて時間を作る</p></div></div>
+      <div class="row"><span class="tbadge">3月末</span><div><b>公開プレビュー</b><p>先行公開 🔶（日付は要確認）</p></div></div>
+      <div class="row"><span class="tbadge">6月</span><div><b>一般提供</b><p>2026年6月中旬とされる 🔶</p></div></div>
+      <div class="row"><span class="tbadge">今</span><div><b>まず小さく試す</b><p>preset で1問投げて感覚をつかむ</p></div></div>
     </div>
-    <div class="secsub">読むときの注意（確度）</div>
-    <div class="box"><h3>⚠️ この資料の読み方</h3>
-      <ul><li>✅公式確認済み ／ 🔶一次情報あり ／ ⚠️未確認・推測</li>
-      <li>数値・価格・成果はダミー。本番は出典が取れたものだけ断定で記載（誇張・断定保証は禁止）</li>
-      <li>仕様は変わるため、最終確認は公式サイトで</li></ul></div>
   </section>
 
   <footer>
     <div class="frow">
       <div class="lg"><svg width="132" height="30" style="color:#fff"><use href="#kawaru-logo"/></svg></div>
-      <a class="cta" href="#">チャンネル登録</a>
+      <a class="cta" href="https://github.com/fuuuuuuma/openrouter-fusion-api-guide-ja">GitHubで全文を読む →</a>
     </div>
-    <p class="src">出典（ダミー）：公式サイト <a href="#">example.com</a> ／ X <a href="#">x.com/...</a><br>
-      ※ 本資料は非公式まとめ。全文（GitHub公開）・スライドは概要欄から。</p>
+    <p class="src">出典：公式 <a href="https://openrouter.ai/fusion">openrouter.ai/fusion</a> ／ X 告知 <a href="https://x.com/OpenRouter/status/2065856853989270011">@OpenRouter</a><br>
+      ※ 本資料は非公式まとめ（確度マーク ✅公式 / 🔶一次情報あり・流動的 / ⚠️未確認）。全文・スライドは概要欄／GitHubから。</p>
   </footer>
 </div>
 </body>

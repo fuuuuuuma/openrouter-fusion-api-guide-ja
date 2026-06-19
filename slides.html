@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>【大枠・ダミー】AIエージェント/Kawaru スライド — 〇〇 徹底解説（32枚）</title>
+<title>OpenRouter Fusion API 徹底解説 — Fable級を“約半額”で出す合議型AI</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   /* ===== セマンティックトークン（テーマはこの :root 値だけ差し替え）===== */
@@ -137,6 +137,15 @@
   /* 画像/図解プレースホルダ枠 */
   .imgbox{border:2px dashed var(--brand-line);border-radius:14px;background:var(--brand-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--brand-deep);font-weight:700;text-align:center;padding:18px;}
   .imgbox .ic{font-size:30px;margin-bottom:6px;} .imgbox small{display:block;color:var(--ink-mid);font-weight:500;font-size:12px;margin-top:4px;}
+  /* 図解: パネル合議ダイアグラム（imgbox差し替え用） */
+  .diagram{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;}
+  .dgram-q{background:var(--ink);color:#fff;font-family:var(--head);font-weight:900;font-size:15px;border-radius:10px;padding:10px 18px;}
+  .dgram-line{width:2px;height:16px;background:var(--brand-line);}
+  .dgram-panel{display:flex;gap:10px;}
+  .dgram-panel .m{background:var(--paper);border:1.5px solid var(--brand);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;color:var(--brand-deep);text-align:center;min-width:84px;}
+  .dgram-panel .m small{display:block;color:var(--accent-deep);font-size:10px;font-weight:700;margin-top:2px;}
+  .dgram-judge{background:var(--accent-soft);border:2px solid var(--accent-deep);color:var(--accent-deep);font-family:var(--head);font-weight:900;font-size:14px;border-radius:10px;padding:10px 18px;text-align:center;}
+  .dgram-out{background:var(--brand);color:#fff;font-family:var(--head);font-weight:900;font-size:15px;border-radius:10px;padding:10px 20px;}
   /* 注意ボックス */
   .note-box{background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:14px;padding:20px 24px;max-width:1000px;}
   .note-box h3{font-family:var(--head);font-weight:900;color:var(--accent-deep);font-size:18px;margin-bottom:8px;}
@@ -158,11 +167,9 @@
   .nav-btn{background:var(--paper);border:1.5px solid var(--line);color:var(--brand-deep);padding:9px 26px;border-radius:10px;cursor:pointer;font-family:var(--head);font-size:14px;font-weight:700;transition:.18s;}
   .nav-btn:hover{border-color:var(--brand);background:var(--brand-soft);}
   .counter{color:var(--ink-mid);font-size:14px;min-width:70px;text-align:center;}
-  .draft-tag{position:fixed;top:10px;left:10px;background:var(--brand-deep);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:5px;z-index:99;letter-spacing:.4px;}
 </style>
 </head>
 <body>
-<div class="draft-tag">大枠プレビュー / ダミー文 / AIエージェント・Kawaru theme / 32枚</div>
 <svg style="display:none">
   <symbol id="kawaru-logo" viewBox="0 0 406 93">
     <rect x="6.67572e-06" y="13.4815" width="7.93029" height="74.5447" fill="currentColor"/>
@@ -179,25 +186,24 @@
 <div class="slide active"><span class="coin"></span>
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <div class="dots tl"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-  <p class="eyebrow">AI を使いこなす</p>
-  <h1 style="font-size:58px;"><span class="hl">〇〇</span> 徹底解説<br>はじめての人でも分かる完全ガイド</h1>
+  <p class="eyebrow">複数AIを“合議”させる新時代</p>
+  <h1 style="font-size:54px;">OpenRouter <span class="hl">Fusion API</span> 徹底解説<br><span class="hl-a" style="font-size:34px;">「Fable級」を“約半額”で出す合議型AI</span></h1>
   <div class="sep"></div>
-  <p class="lead" style="font-weight:700;">〇〇って結局なに？ 何ができて、どう実務に活かすのか——この1本で全部整理する</p>
-  <span class="yen-chip" style="margin-top:20px;">2026年版・ダミー</span>
+  <p class="lead" style="font-weight:700;">1つの最強モデルに頼る時代から、複数モデルの“合議”で答えを作る時代へ。導入・Skills・最適な組み合わせまで、この1本で。</p>
+  <span class="yen-chip" style="margin-top:20px;">2026年版</span>
   <span class="kick">AIエージェント/Kawaru</span><span class="sno">1</span>
 </div>
 
-<!-- 02 この資料について -->
+<!-- 02 この動画でわかること -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <p class="eyebrow">はじめに</p><h2 class="stitle">この資料の読み方</h2>
-  <ul class="checks">
-    <li>専門知識ゼロでも分かるように、日常語と図解で説明します（ダミー）</li>
-    <li>確度マーク: <span class="hl">✅公式確認済み</span> ／ 🔶一次情報あり ／ ⚠️未確認・推測</li>
-    <li>数字・価格・成果はすべてダミー。本番は出典付きの確定情報に差し替え（景表法に注意）</li>
-    <li>最新の仕様は公式サイトでご確認ください</li>
-  </ul>
-  <span class="kick">この資料について</span><span class="sno">2</span>
+  <p class="eyebrow">はじめに</p><h2 class="stitle">この動画でわかる3つのこと</h2>
+  <div class="cols c3">
+    <div class="card center"><div class="pin">1</div><h3>導入方法</h3><p>登録〜APIキー作成〜最小コードまで。AIに貼るだけの設定指示も。</p></div>
+    <div class="card center accent"><div class="pin">2</div><h3>使えるSkills集</h3><p>多視点リサーチ・技術選定・原稿の穴つぶし等、用途別の頼み方。</p></div>
+    <div class="card center"><div class="pin">3</div><h3>組み合わせ集</h3><p>Quality/Budgetプリセットと用途別パネル設計の考え方。</p></div>
+  </div>
+  <span class="kick">この動画でわかること</span><span class="sno">2</span>
 </div>
 
 <!-- 03 目次 -->
@@ -205,14 +211,14 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <p class="eyebrow">CONTENTS</p><h2 class="stitle">この資料の流れ</h2>
   <ul class="toc">
-    <li><span>1</span>〇〇とは／全体像</li>
-    <li><span>2</span>なぜ今〇〇なのか</li>
+    <li><span>1</span>Fusionとは／全体像</li>
+    <li><span>2</span>なぜ今“合議”なのか</li>
     <li><span>3</span>何がすごいのか（3本柱）</li>
-    <li><span>4</span>従来・競合との違い</li>
+    <li><span>4</span>単体モデルとの違い・ベンチ</li>
     <li><span>5</span>料金とできること</li>
-    <li><span>6</span>使い方（初心者基準）</li>
-    <li><span>7</span>ユースケースと活用例</li>
-    <li><span>8</span>FAQ・注意点・まとめ</li>
+    <li><span>6</span>導入方法（初心者基準）</li>
+    <li><span>7</span>Skills集／組み合わせ集</li>
+    <li><span>8</span>FAQ・向き不向き・まとめ</li>
   </ul>
   <span class="kick">目次</span><span class="sno">3</span>
 </div>
@@ -222,9 +228,9 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <p class="eyebrow">まず3行で</p><h2 class="stitle">結論</h2>
   <div class="tldr">
-    <div class="t"><div class="k">POINT 1</div><p>〇〇は△△を自動でやってくれる新ツール（ダミー）</p></div>
-    <div class="t"><div class="k">POINT 2</div><p>設定いらず、話しかけるだけで□□が進む（ダミー）</p></div>
-    <div class="t"><div class="k">POINT 3</div><p>無料で試せて、慣れたら本格活用まで（ダミー）</p></div>
+    <div class="t"><div class="k">POINT 1</div><p>1回の質問を複数AIに投げ、審査役が合議して1つの答えにまとめる ✅</p></div>
+    <div class="t"><div class="k">POINT 2</div><p>合議は単体を上回り、安いモデル3枚でも“約半額”で近フロンティア 🔶</p></div>
+    <div class="t"><div class="k">POINT 3</div><p>使い方は model を openrouter/fusion にするだけ ✅</p></div>
   </div>
   <span class="kick">TL;DR</span><span class="sno">4</span>
 </div>
@@ -234,22 +240,30 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <h2 class="stitle">こんな悩み、ありませんか？</h2>
   <ul class="bullets">
-    <li>やることが多すぎて、作業に追われている（ダミー）</li>
-    <li>新しく始めたいけど、何から手をつければいいか分からない</li>
-    <li>ツールが難しそうで、結局使えていない</li>
+    <li>頼みの“最強モデル”が終わると聞いて、次をどうするか不安</li>
+    <li>1つのモデルだと、答えの抜け漏れや偏りが心配</li>
+    <li>かといって最高級モデルは高くて、毎回は使えない</li>
   </ul>
-  <p class="lead" style="margin-top:18px;">→ その悩み、<span class="hl">〇〇</span>でまるごと変わるかもしれません</p>
+  <p class="lead" style="margin-top:18px;">→ その悩み、<span class="hl">複数モデルの“合議”</span>で変えられるかもしれません</p>
   <span class="kick">問題提起</span><span class="sno">5</span>
 </div>
 
 <!-- 06 とは -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">01</span><h2>〇〇とは？</h2></div>
+  <div class="head-row"><span class="secno">01</span><h2>Fusion とは？</h2></div>
   <div class="cols c2" style="align-items:center;">
-    <div><p style="font-size:20px;line-height:1.8;font-weight:600;">〇〇は、ひとことで言うと <span class="hl">「△△を任せられる相棒」</span>。これまで手作業だった□□を、お願いするだけで進めてくれます。（ダミー本文）</p>
-      <p style="font-size:16px;color:var(--ink-mid);line-height:1.7;margin-top:16px;">料理でいえば「材料を渡してメニューを伝えるだけ」の感覚。専門知識は要りません。（ダミー比喩）</p></div>
-    <div class="imgbox" style="height:300px;"><div class="ic">🖼️</div>〇〇の画面イメージ<small>本番では公式スクショ／図解を配置</small></div>
+    <div><p style="font-size:20px;line-height:1.8;font-weight:600;">Fusion は、ひとことで言うと <span class="hl">「複数のAIに同時に相談して、まとめ役が1つの答えにする」</span>仕組み。✅</p>
+      <p style="font-size:16px;color:var(--ink-mid);line-height:1.7;margin-top:16px;">会議でいえば「1人に聞く」より「3人に聞いて議事録を取る」。一致点・対立点・盲点まで整理してから結論を書きます。</p></div>
+    <div class="diagram">
+      <div class="dgram-q">あなたの質問</div>
+      <div class="dgram-line"></div>
+      <div class="dgram-panel"><div class="m">モデルA</div><div class="m">モデルB</div><div class="m">モデルC</div></div>
+      <div class="dgram-line"></div>
+      <div class="dgram-judge">審査役（judge）が比較</div>
+      <div class="dgram-line"></div>
+      <div class="dgram-out">1つの最終回答</div>
+    </div>
   </div>
   <span class="kick">定義</span><span class="sno">6</span>
 </div>
@@ -257,30 +271,30 @@
 <!-- 07 全体像（フロー図） -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">01</span><h2>〇〇の全体像</h2></div>
+  <div class="head-row"><span class="secno">01</span><h2>Fusion の全体像（処理の流れ）</h2></div>
   <div class="flow">
-    <div class="step"><div class="t">① 伝える</div><div class="d">やりたいことを言葉で（ダミー）</div></div>
+    <div class="step"><div class="t">① 判断</div><div class="d">モデルが「合議が要るか」を自分で判断 ✅</div></div>
     <div class="arrow">→</div>
-    <div class="step"><div class="t">② 〇〇が処理</div><div class="d">△△を自動で実行</div></div>
+    <div class="step"><div class="t">② パネル並列</div><div class="d">複数モデル(1〜8枚)がWeb検索つきで同時回答 ✅</div></div>
     <div class="arrow">→</div>
-    <div class="step"><div class="t">③ 受け取る</div><div class="d">成果物が返ってくる</div></div>
+    <div class="step"><div class="t">③ 審査</div><div class="d">judgeが一致/矛盾/盲点をJSONで整理 ✅</div></div>
     <div class="arrow">→</div>
-    <div class="step"><div class="t">④ 活かす</div><div class="d">仕事・実務に展開</div></div>
+    <div class="step"><div class="t">④ 最終回答</div><div class="d">その分析を踏まえ最終回答を執筆 ✅</div></div>
   </div>
-  <p class="ghost">※ 図はダミー。本番は公式の処理フロー／アーキテクチャに差し替え</p>
+  <p class="ghost">審査役は答えを“混ぜる”のではなく“比較”するのがポイント</p>
   <span class="kick">全体像</span><span class="sno">7</span>
 </div>
 
 <!-- 08 なぜ今（スタット） -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">02</span><h2>なぜ今 〇〇 なのか</h2></div>
+  <div class="head-row"><span class="secno">02</span><h2>なぜ今 “合議” なのか</h2></div>
   <div class="stats">
-    <div class="stat"><div class="n">〇〇<small>万</small></div><div class="u">ユーザー数（ダミー）</div><div class="l">急拡大中 ⚠️未確認</div></div>
-    <div class="stat"><div class="n">〇<small>倍</small></div><div class="u">作業時間の短縮（ダミー）</div><div class="l">体感ベース</div></div>
-    <div class="stat"><div class="n">無料<small>〜</small></div><div class="u">はじめやすさ</div><div class="l">まず試せる</div></div>
+    <div class="stat"><div class="n">69.0<small>%</small></div><div class="u">Fable5+GPT5.5 のDRACO 🔶</div><div class="l">単体Fable5(65.3%)超え</div></div>
+    <div class="stat"><div class="n">約半<small>額</small></div><div class="u">Budgetパネルのコスト 🔶</div><div class="l">近フロンティアを安く</div></div>
+    <div class="stat"><div class="n">Web<small>内蔵</small></div><div class="u">パネル全員が検索/取得 ✅</div><div class="l">最新リサーチに強い</div></div>
   </div>
-  <p class="ghost">※ 数字はすべてダミー。本番は出典付きの確定値のみ断定で記載</p>
+  <p class="ghost">🔶 ベンチは公開値（外部記事経由）。最終確認は公式で</p>
   <span class="kick">市場・トレンド</span><span class="sno">8</span>
 </div>
 
@@ -289,9 +303,9 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <p class="eyebrow">注目の3つ</p><h2 class="stitle"><span class="secno">03</span>何がすごいのか</h2>
   <div class="cols c3">
-    <div class="card center"><div class="pin">1</div><h3>柱その一</h3><p>ダミー説明。要点を2〜3行で。</p><p class="mark">✅ 公式確認済み</p></div>
-    <div class="card center accent"><div class="pin">2</div><h3>柱その二</h3><p>ダミー説明。要点を2〜3行で。</p><p class="mark">🔶 一次情報あり</p></div>
-    <div class="card center"><div class="pin">3</div><h3>柱その三</h3><p>ダミー説明。要点を2〜3行で。</p><p class="mark">✅ 公式確認済み</p></div>
+    <div class="card center"><div class="pin">1</div><h3>合議で底上げ</h3><p>賢さをモデル選びでなく“統合”で出す。同じモデル2枚でも伸びる。</p><p class="mark">🔶 ベンチ確認</p></div>
+    <div class="card center accent"><div class="pin">2</div><h3>約半額で近フロンティア</h3><p>安いモデル中心のBudgetでも高精度。コスパで賢さを取りに行ける。</p><p class="mark">🔶 ベンチ確認</p></div>
+    <div class="card center"><div class="pin">3</div><h3>Web検索が内蔵</h3><p>パネル各モデルが検索/取得しながら回答。最新情報の調査に強い。</p><p class="mark">✅ 公式確認済み</p></div>
   </div>
   <span class="kick">3本柱</span><span class="sno">9</span>
 </div>
@@ -299,11 +313,13 @@
 <!-- 10 柱① -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">03</span><h2>柱① <span class="hl">△△が自動</span></h2></div>
+  <div class="head-row"><span class="secno">03</span><h2>柱① <span class="hl">合議で底上げ</span></h2></div>
   <div class="cols c2" style="align-items:center;">
-    <div class="imgbox" style="height:280px;"><div class="ic">📊</div>柱①の図解<small>仕組み／ビフォーアフター等</small></div>
-    <div><ul class="checks"><li>ダミー: できることA</li><li>ダミー: できることB</li><li>ダミー: できることC</li></ul>
-      <p style="font-size:15px;color:var(--ink-mid);margin-top:12px;">補足のダミー本文がここに入ります。</p></div>
+    <div class="stats" style="grid-template-columns:1fr 1fr;max-width:none;">
+      <div class="stat"><div class="n">58.8<small>%</small></div><div class="u">Opus4.8 単体</div><div class="l">🔶 DRACO</div></div>
+      <div class="stat"><div class="n">65.5<small>%</small></div><div class="u">Opus4.8 ×2（合議）</div><div class="l">多様性なしでも上昇</div></div>
+    </div>
+    <div><ul class="checks"><li>賢さは“モデル選び”でなく“統合”から ✅</li><li>同じモデル2枚でもスコアが上がる 🔶</li><li>＝伸びの源は合議工程そのもの 🔶</li></ul></div>
   </div>
   <span class="kick">柱①</span><span class="sno">10</span>
 </div>
@@ -311,11 +327,13 @@
 <!-- 11 柱② -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">03</span><h2>柱② <span class="hl">□□がかんたん</span></h2></div>
+  <div class="head-row"><span class="secno">03</span><h2>柱② <span class="hl">約半額で近フロンティア</span></h2></div>
   <div class="cols c2" style="align-items:center;">
-    <div><ul class="checks"><li>ダミー: ポイントA</li><li>ダミー: ポイントB</li><li>ダミー: ポイントC</li></ul>
-      <p style="font-size:15px;color:var(--ink-mid);margin-top:12px;">補足のダミー本文がここに入ります。</p></div>
-    <div class="imgbox" style="height:280px;"><div class="ic">🖼️</div>柱②の図解<small>画面例／操作イメージ</small></div>
+    <div><ul class="checks"><li>Budgetパネル(安い3枚)で 64.7% 🔶</li><li>フロンティア構成の“約半額”で近い精度 🔶</li><li>量をこなす仕事はBudgetでコスパ良く</li></ul>
+      <p style="font-size:15px;color:var(--ink-mid);margin-top:12px;">構成例: Gemini 3 Flash＋Kimi K2.6＋DeepSeek V4 Pro 🔶</p></div>
+    <div class="stats" style="grid-template-columns:1fr;max-width:none;">
+      <div class="stat"><div class="n">64.7<small>%</small></div><div class="u">Budgetパネルの DRACO 🔶</div><div class="l">約半額で近フロンティア</div></div>
+    </div>
   </div>
   <span class="kick">柱②</span><span class="sno">11</span>
 </div>
@@ -323,11 +341,11 @@
 <!-- 12 柱③ -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">03</span><h2>柱③ <span class="hl">×× に広げられる</span></h2></div>
+  <div class="head-row"><span class="secno">03</span><h2>柱③ <span class="hl">Web検索が内蔵</span></h2></div>
   <div class="cols c3">
-    <div class="card center"><div class="pin">A</div><h3>展開先A</h3><p>ダミー説明。</p></div>
-    <div class="card center"><div class="pin">B</div><h3>展開先B</h3><p>ダミー説明。</p></div>
-    <div class="card center"><div class="pin">C</div><h3>展開先C</h3><p>ダミー説明。</p></div>
+    <div class="card center"><div class="pin">🔎</div><h3>web_search</h3><p>パネル各モデルがネット検索しながら回答 ✅</p></div>
+    <div class="card center"><div class="pin">📄</div><h3>web_fetch</h3><p>ページ本文を取得して根拠に使う ✅</p></div>
+    <div class="card center"><div class="pin">⏱</div><h3>最新に強い</h3><p>各専門家が自分で裏取りしてから意見を出す</p></div>
   </div>
   <span class="kick">柱③</span><span class="sno">12</span>
 </div>
@@ -335,11 +353,11 @@
 <!-- 13 before/after -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">04</span><h2>導入前 → 導入後</h2></div>
+  <div class="head-row"><span class="secno">04</span><h2>単体モデル → 合議（Fusion）</h2></div>
   <div class="ba">
-    <div class="panel before"><span class="tag">Before</span><ul><li>手作業で時間がかかる（ダミー）</li><li>属人化して回らない</li><li>始めるハードルが高い</li></ul></div>
+    <div class="panel before"><span class="tag">単体モデル</span><ul><li>1つの視点に依存・偏りやすい</li><li>抜け漏れに気づきにくい</li><li>最高精度は高級モデル頼み</li></ul></div>
     <div class="mid">→</div>
-    <div class="panel after"><span class="tag">After</span><ul><li>頼むだけで進む（ダミー）</li><li>仕組み化できる</li><li>無料で今日から</li></ul></div>
+    <div class="panel after"><span class="tag">Fusion（合議）</span><ul><li>複数視点で一致/矛盾/盲点を可視化</li><li>安いモデルでも合議で底上げ</li><li>判断の最終確認に強い</li></ul></div>
   </div>
   <span class="kick">ビフォーアフター</span><span class="sno">13</span>
 </div>
@@ -347,39 +365,41 @@
 <!-- 14 比較表 -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">04</span><h2>従来との違い</h2></div>
-  <table class="cmp"><thead><tr><th>観点</th><th>〇〇</th><th>従来のやり方</th></tr></thead>
-    <tbody><tr><td>むずかしさ</td><td class="yes">かんたん</td><td class="no">むずかしい</td></tr>
-    <tr><td>かかる時間</td><td class="yes">短い</td><td class="no">長い</td></tr>
-    <tr><td>はじめやすさ</td><td class="yes">無料〜</td><td class="no">初期コスト大</td></tr>
-    <tr><td>実務への展開</td><td class="yes">しやすい</td><td class="no">手間</td></tr></tbody></table>
-  <p class="ghost">※ 内容はダミー</p>
-  <span class="kick">従来との違い</span><span class="sno">14</span>
+  <div class="head-row"><span class="secno">04</span><h2>単体モデルとの違い</h2></div>
+  <table class="cmp"><thead><tr><th>観点</th><th>Fusion（合議）</th><th>単体モデル</th></tr></thead>
+    <tbody><tr><td>視点の数</td><td class="yes">複数（1〜8枚）</td><td class="no">1つ</td></tr>
+    <tr><td>抜け漏れ対策</td><td class="yes">盲点を明示</td><td class="no">気づきにくい</td></tr>
+    <tr><td>Web調査</td><td class="yes">全員が検索/取得</td><td>モデル次第</td></tr>
+    <tr><td>コスト</td><td class="no">人数分（足し算）</td><td class="yes">1回分</td></tr>
+    <tr><td>速さ</td><td class="no">やや遅い</td><td class="yes">速い</td></tr></tbody></table>
+  <p class="ghost">※ Fusionは「正確さ重視」、単体は「軽い処理・速さ重視」の使い分け</p>
+  <span class="kick">単体との違い</span><span class="sno">14</span>
 </div>
 
-<!-- 15 競合マトリクス -->
+<!-- 15 ベンチ（DRACO） -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">04</span><h2>競合との比較</h2></div>
-  <table class="cmp"><thead><tr><th>機能</th><th>〇〇</th><th>競合A</th><th>競合B</th><th>競合C</th></tr></thead>
-    <tbody><tr><td>日本語対応</td><td class="yes">◎</td><td>○</td><td class="no">△</td><td>○</td></tr>
-    <tr><td>料金（ダミー）</td><td class="yes">無料〜</td><td>$XX</td><td>$XX</td><td class="no">$XX</td></tr>
-    <tr><td>学習コスト</td><td class="yes">低</td><td>中</td><td class="no">高</td><td>中</td></tr>
-    <tr><td>自動化</td><td class="yes">◎</td><td class="no">×</td><td>○</td><td>○</td></tr></tbody></table>
-  <p class="ghost">※ マトリクスはダミー。本番は出典付きで</p>
-  <span class="kick">競合マトリクス</span><span class="sno">15</span>
+  <div class="head-row"><span class="secno">04</span><h2>ベンチで見る実力（DRACO）🔶</h2></div>
+  <table class="cmp"><thead><tr><th>構成</th><th>DRACO</th><th>種別</th></tr></thead>
+    <tbody><tr><td>Fable5 + GPT-5.5（パネル）</td><td class="yes">69.0%</td><td>合議</td></tr>
+    <tr><td>Opus4.8+GPT5.5+Gemini3.1Pro</td><td class="yes">68.3%</td><td>合議</td></tr>
+    <tr><td>Budget 3枚（安い）</td><td class="yes">64.7%</td><td>合議・約半額</td></tr>
+    <tr><td>Fable5（単体）</td><td>65.3%</td><td>単体</td></tr>
+    <tr><td>Opus4.8（単体）</td><td class="no">58.8%</td><td>単体</td></tr></tbody></table>
+  <p class="ghost">🔶 公開値（外部記事経由）。特定ベンチの結果＝自分のタスクで再現とは限らない</p>
+  <span class="kick">ベンチ</span><span class="sno">15</span>
 </div>
 
 <!-- 16 料金 -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">05</span><h2>料金・プラン</h2></div>
+  <div class="head-row"><span class="secno">05</span><h2>料金：コストは“足し算”</h2></div>
   <div class="price">
-    <div class="p"><div class="name">無料</div><div class="amt">¥0</div><ul><li>基本機能（ダミー）</li><li>お試しに最適</li></ul></div>
-    <div class="p best"><div class="name">スタンダード</div><div class="amt">¥XX<small>/月</small></div><ul><li>制限解除（ダミー）</li><li>本格利用向け</li><li>サポート</li></ul></div>
-    <div class="p"><div class="name">プロ</div><div class="amt">¥XX<small>/月</small></div><ul><li>全機能（ダミー）</li><li>チーム利用</li></ul></div>
+    <div class="p"><div class="name">単体モデル</div><div class="amt">×1<small>基準</small></div><ul><li>1回分の課金</li><li>軽い処理向け</li></ul></div>
+    <div class="p best"><div class="name">Fusion 3枚パネル</div><div class="amt">×4〜5<small>目安</small></div><ul><li>公式ドキュメントの目安 ✅</li><li>裏で走った推論の合計</li><li>枚数にほぼ比例</li></ul></div>
+    <div class="p"><div class="name">Budgetパネル</div><div class="amt">約半額<small>※高級比</small></div><ul><li>安いモデル中心 🔶</li><li>量をこなす用途に</li></ul></div>
   </div>
-  <p class="ghost">※ 価格はすべてダミー。本番は公式の確定価格に差し替え</p>
+  <p class="ghost">※ 外部記事は「Quality構成で約3倍」とする記述も 🔶。実額は自分の構成で実測を</p>
   <span class="kick">料金</span><span class="sno">16</span>
 </div>
 
@@ -388,29 +408,29 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <div class="head-row"><span class="secno">05</span><h2>できること一覧</h2></div>
   <div class="feat">
-    <div class="f"><div class="ic">①</div><b>機能A</b><span>ダミー</span></div>
-    <div class="f"><div class="ic">②</div><b>機能B</b><span>ダミー</span></div>
-    <div class="f"><div class="ic">③</div><b>機能C</b><span>ダミー</span></div>
-    <div class="f"><div class="ic">④</div><b>機能D</b><span>ダミー</span></div>
-    <div class="f"><div class="ic">⑤</div><b>機能E</b><span>ダミー</span></div>
-    <div class="f"><div class="ic">⑥</div><b>機能F</b><span>ダミー</span></div>
-    <div class="f"><div class="ic">⑦</div><b>機能G</b><span>ダミー</span></div>
-    <div class="f"><div class="ic">⑧</div><b>機能H</b><span>ダミー</span></div>
+    <div class="f"><div class="ic">合</div><b>複数モデル合議</b><span>1〜8枚のパネル ✅</span></div>
+    <div class="f"><div class="ic">審</div><b>審査役の指定</b><span>judgeを上書き ✅</span></div>
+    <div class="f"><div class="ic">検</div><b>Web検索/取得</b><span>パネル全員に内蔵 ✅</span></div>
+    <div class="f"><div class="ic">整</div><b>構造化分析</b><span>一致/矛盾/盲点JSON ✅</span></div>
+    <div class="f"><div class="ic">設</div><b>プリセット</b><span>general-high/budget ✅</span></div>
+    <div class="f"><div class="ic">制</div><b>ツール回数制御</b><span>max_tool_calls 1〜16 ✅</span></div>
+    <div class="f"><div class="ic">自</div><b>自動起動</b><span>必要時だけ発火 ✅</span></div>
+    <div class="f"><div class="ic">守</div><b>再帰の禁止</b><span>入れ子をブロック ✅</span></div>
   </div>
   <span class="kick">できること</span><span class="sno">17</span>
 </div>
 
-<!-- 18 使い方フロー -->
+<!-- 18 導入フロー -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <p class="eyebrow">むずかしくない</p><h2 class="stitle"><span class="secno">06</span>使い方の全体フロー</h2>
+  <p class="eyebrow">むずかしくない</p><h2 class="stitle"><span class="secno">06</span>導入の全体フロー</h2>
   <div class="flow">
-    <div class="step"><div class="t">① 登録</div><div class="d">無料で始める（ダミー）</div></div><div class="arrow">→</div>
-    <div class="step"><div class="t">② 話しかける</div><div class="d">やりたいことを伝える</div></div><div class="arrow">→</div>
-    <div class="step"><div class="t">③ 受け取る</div><div class="d">成果物をチェック</div></div><div class="arrow">→</div>
-    <div class="step"><div class="t">④ 仕組み化</div><div class="d">繰り返しを任せる</div></div>
+    <div class="step"><div class="t">① 登録</div><div class="d">OpenRouterにログイン ✅</div></div><div class="arrow">→</div>
+    <div class="step"><div class="t">② キー作成</div><div class="d">Keys→Create Key ✅</div></div><div class="arrow">→</div>
+    <div class="step"><div class="t">③ modelを変更</div><div class="d">openrouter/fusion に ✅</div></div><div class="arrow">→</div>
+    <div class="step"><div class="t">④ 投げる</div><div class="d">plugins:[{id:"fusion"}] ✅</div></div>
   </div>
-  <span class="kick">使い方フロー</span><span class="sno">18</span>
+  <span class="kick">導入フロー</span><span class="sno">18</span>
 </div>
 
 <!-- 19 悩み→こう頼む -->
@@ -418,107 +438,107 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <div class="head-row"><span class="secno">06</span><h2>こんな悩み → こう頼むだけ</h2></div>
   <ul class="map">
-    <li><span class="q">「資料を作るのが大変」</span><span class="ar">→</span><span class="a">「〇〇に △△ をお願い」（ダミー）</span></li>
-    <li><span class="q">「毎回の作業が面倒」</span><span class="ar">→</span><span class="a">「□□ を覚えさせて任せる」</span></li>
-    <li><span class="q">「何から始めれば？」</span><span class="ar">→</span><span class="a">まず「××」と話しかける</span></li>
+    <li><span class="q">「調べ物の抜け漏れが怖い」</span><span class="ar">→</span><span class="a">「一致点と意見が割れた点を分けて整理して」</span></li>
+    <li><span class="q">「技術選定で迷う」</span><span class="ar">→</span><span class="a">「AとBを3観点で比較、反対意見も書いて」</span></li>
+    <li><span class="q">「自分の案の穴を知りたい」</span><span class="ar">→</span><span class="a">「複数視点で盲点を洗い出して」</span></li>
   </ul>
-  <span class="badge" style="margin-top:16px;">あなたは“監督”。やることを伝えるだけ</span>
+  <span class="badge" style="margin-top:16px;">あなたは“議長”。複数の専門家に諮るだけ</span>
   <span class="kick">悩み→依頼</span><span class="sno">19</span>
 </div>
 
 <!-- 20 プロンプト -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">06</span><h2>すぐ試せるプロンプト</h2></div>
-  <div class="prompt"><span class="cm"># そのままコピペで試せる例（ダミー）</span><br><span class="c">&gt;</span> 〇〇について、初心者向けに △△ を作って。□□ は××で。<br><br><span class="cm"># もう一歩</span><br><span class="c">&gt;</span> さっきの成果物を、◯◯向けに整えて保存して</div>
-  <span class="kick">プロンプト例</span><span class="sno">20</span>
+  <div class="head-row"><span class="secno">06</span><h2>すぐ試せる（最小コード）</h2></div>
+  <div class="prompt"><span class="cm"># curl：model を変えて plugins に fusion を足すだけ ✅</span><br>curl https://openrouter.ai/api/v1/chat/completions \<br>&nbsp;&nbsp;-H <span class="c">"Authorization: Bearer $OPENROUTER_API_KEY"</span> \<br>&nbsp;&nbsp;-d '{ <span class="c">"model":"openrouter/fusion"</span>,<br>&nbsp;&nbsp;&nbsp;&nbsp;"messages":[{"role":"user","content":"AとBを比較して"}],<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c">"plugins":[{"id":"fusion"}]</span> }'</div>
+  <span class="kick">最小コード</span><span class="sno">20</span>
 </div>
 
-<!-- 21 実践ステップ -->
+<!-- 21 AIに渡す設定指示 -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">06</span><h2>実践ステップ</h2></div>
+  <div class="head-row"><span class="secno">06</span><h2>AIに渡せば設定してくれる</h2></div>
   <ul class="steps">
-    <li><span class="n">1</span>無料登録して、まず触ってみる（ダミー）</li>
-    <li><span class="n">2</span>小さなタスクを1つ頼んでみる</li>
-    <li><span class="n">3</span>うまくいったやり方を「型」として保存</li>
-    <li><span class="n">4</span>型を増やして、作業をまるごと任せる</li>
+    <li><span class="n">1</span>「OpenRouterはOpenAI互換／base_url＝/api/v1」と前提を伝える</li>
+    <li><span class="n">2</span>「鍵は環境変数 OPENROUTER_API_KEY から。直書き禁止」と指示</li>
+    <li><span class="n">3</span>「modelを openrouter/fusion、plugins に fusion を足す」を渡す</li>
+    <li><span class="n">4</span>「.env.example と .gitignore、薄いクライアント関数と最小サンプルを作って」</li>
   </ul>
-  <span class="kick">実践ステップ</span><span class="sno">21</span>
+  <p class="ghost">この指示文をそのままClaude Code/Cursor等に貼れば導入を代行（鍵の実値は渡さない）</p>
+  <span class="kick">AIに渡す設定</span><span class="sno">21</span>
 </div>
 
-<!-- 22 ユースケース① -->
+<!-- 22 Skills集① -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">07</span><h2>ユースケース① <span class="hl">実務</span></h2></div>
+  <div class="head-row"><span class="secno">07</span><h2>Skills集① <span class="hl">多視点リサーチ</span></h2></div>
   <div class="cols c2" style="align-items:center;">
-    <div class="imgbox" style="height:270px;"><div class="ic">💼</div>事例①の図解<small>before/after・成果イメージ</small></div>
-    <div><p style="font-size:18px;line-height:1.8;">ダミー: こんな人が、こう使って、こう変わった、というストーリーがここに入ります。</p>
-      <p style="font-size:14px;color:var(--ink-mid);margin-top:10px;">⚠️ 具体的な数値は景表法に注意し、出典が取れない数字は書かない</p></div>
+    <div class="prompt" style="font-size:14px;"><span class="cm"># Skill: 多視点リサーチ</span><br>次のテーマを複数モデルで調べ、<br>(1) 全員一致の事実 (2) 割れた点<br>(3) 1モデルだけの独自視点<br>(4) 誰も触れない盲点 で整理して。<br>最後に次に確認すべき1次情報URLも。</div>
+    <div><ul class="checks"><li>審査役が consensus/contradictions を返す ✅</li><li>パネル全員がWebで裏取り ✅</li><li>財務リサーチ・要約・DDで効く 🔶</li></ul></div>
   </div>
-  <span class="kick">ユースケース①</span><span class="sno">22</span>
+  <span class="kick">Skills集①</span><span class="sno">22</span>
 </div>
 
-<!-- 23 ユースケース② -->
+<!-- 23 Skills集② -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">07</span><h2>ユースケース② <span class="hl">業務改善</span></h2></div>
+  <div class="head-row"><span class="secno">07</span><h2>Skills集② <span class="hl">選定レビュー・穴つぶし</span></h2></div>
   <div class="cols c2" style="align-items:center;">
-    <div><p style="font-size:18px;line-height:1.8;">ダミー: 少人数チームが、定型業務を任せて、空いた時間を本業に回した例。</p></div>
-    <div class="imgbox" style="height:270px;"><div class="ic">⚙️</div>事例②の図解<small>業務フローの変化</small></div>
+    <div><ul class="checks"><li>技術選定：性能/コスト/運用で比較表＋両論併記</li><li>原稿レビュー：誇張・論理の飛躍・要裏取りを指摘</li><li>意思決定：反対根拠を出してから総合判断</li></ul></div>
+    <div class="prompt" style="font-size:14px;"><span class="cm"># Skill: 技術選定レビュー</span><br>AとBを「性能・コスト・運用」で<br>比較表に。割れた評価は理由付き<br>で両論併記。最後に私の状況<br>(＜条件＞)での推奨を1つ。</div>
   </div>
-  <span class="kick">ユースケース②</span><span class="sno">23</span>
+  <span class="kick">Skills集②</span><span class="sno">23</span>
 </div>
 
-<!-- 24 ユースケース③ -->
+<!-- 24 組み合わせ集（プリセット） -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">07</span><h2>ユースケース③ <span class="hl">発信・コンテンツ</span></h2></div>
-  <div class="cols c3">
-    <div class="card center"><div class="pin">✎</div><h3>下書き</h3><p>ダミー</p></div>
-    <div class="card center"><div class="pin">▷</div><h3>編集</h3><p>ダミー</p></div>
-    <div class="card center"><div class="pin">↑</div><h3>発信</h3><p>ダミー</p></div>
-  </div>
-  <span class="kick">ユースケース③</span><span class="sno">24</span>
+  <div class="head-row"><span class="secno">07</span><h2>組み合わせ集① プリセット</h2></div>
+  <table class="cmp"><thead><tr><th>プリセット</th><th>性格</th><th>用途の目安</th></tr></thead>
+    <tbody><tr><td>general-high</td><td class="yes">全方位で最強クラス</td><td>正確さ最優先・重要案件 ✅</td></tr>
+    <tr><td>general-budget</td><td>安いパネル＋まとめ役</td><td>コスパ重視・量をこなす ✅</td></tr>
+    <tr><td>（省略時）</td><td>Quality3枚が既定</td><td>Opus/GPT/Gemini Pro ✅</td></tr></tbody></table>
+  <div class="prompt" style="margin-top:16px;font-size:14px;">"plugins":[{ "id":"fusion", <span class="c">"preset":"general-high"</span> }]</div>
+  <span class="kick">組み合わせ①</span><span class="sno">24</span>
 </div>
 
-<!-- 25 活用サイクル -->
+<!-- 25 組み合わせ集（用途別＋原則） -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">07</span><h2>活用までの流れ</h2></div>
+  <div class="head-row"><span class="secno">07</span><h2>組み合わせ集② 設計原則</h2></div>
   <div class="cycle">
-    <div class="node"><b>① 作る</b><span>〇〇で成果物（ダミー）</span></div><span class="ar">→</span>
-    <div class="node"><b>② 届ける</b><span>発信・提供</span></div><span class="ar">→</span>
-    <div class="node"><b>③ 展開</b><span>応用・実践へ</span></div><span class="ar">↻</span>
-    <div class="node"><b>④ 再投資</b><span>仕組みを強化</span></div>
+    <div class="node"><b>① 正確さ要</b><span>枚数↑/強モデル混ぜる ✅</span></div><span class="ar">→</span>
+    <div class="node"><b>② 量こなす</b><span>Budgetパネル 🔶</span></div><span class="ar">→</span>
+    <div class="node"><b>③ まず試す</b><span>同モデル2枚でも効果 🔶</span></div><span class="ar">↻</span>
+    <div class="node"><b>④ 実測</b><span>自分の構成でコスト確認</span></div>
   </div>
-  <p class="ghost">※ 流れはダミー。数値は出典付きで明示（誇張しない）</p>
-  <span class="kick">活用の流れ</span><span class="sno">25</span>
+  <p class="ghost">用途別（コード/翻訳/リサーチ）の具体パネルは本資料の提案＝要検証 ⚠️</p>
+  <span class="kick">組み合わせ②</span><span class="sno">25</span>
 </div>
 
-<!-- 26 数字で見る -->
+<!-- 26 数字で見る（設定値） -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">07</span><h2>数字で見る（参考）</h2></div>
+  <div class="head-row"><span class="secno">07</span><h2>数字で見る（設定値）✅</h2></div>
   <div class="stats">
-    <div class="stat"><div class="n">〇<small>分</small></div><div class="u">1タスクの目安（ダミー）</div><div class="l">⚠️未確認</div></div>
-    <div class="stat"><div class="n">〇<small>件</small></div><div class="u">1日にこなせる量</div><div class="l">体感</div></div>
-    <div class="stat"><div class="n">〇<small>種</small></div><div class="u">作れる成果物の幅</div><div class="l">用途次第</div></div>
+    <div class="stat"><div class="n">1〜8<small>枚</small></div><div class="u">analysis_models（パネル）</div><div class="l">枚数で精度↑コスト↑</div></div>
+    <div class="stat"><div class="n">1〜16<small>回</small></div><div class="u">max_tool_calls（既定8）</div><div class="l">検索/取得の上限</div></div>
+    <div class="stat"><div class="n">1<small>段</small></div><div class="u">合議の深さ（再帰禁止）</div><div class="l">入れ子をブロック</div></div>
   </div>
-  <p class="ghost">※ すべてダミー／参考値。確証のない数値は本番で削除か未確認送り</p>
-  <span class="kick">数字で見る</span><span class="sno">26</span>
+  <span class="kick">設定値</span><span class="sno">26</span>
 </div>
 
-<!-- 27 もう一歩 -->
+<!-- 27 もう一歩（plugin設定） -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">07</span><h2>もう一歩進んだ使い方</h2></div>
-  <ul class="checks">
-    <li>複数のタスクを「型」にして連結する（ダミー・発展）</li>
-    <li>他ツールと組み合わせて自動化を広げる</li>
-    <li>チームで共有して仕組みにする</li>
-  </ul>
-  <p class="lead" style="margin-top:14px;">※ 重い開発寄りの話は本筋を軽く保つため最小限に</p>
+  <div class="head-row"><span class="secno">07</span><h2>もう一歩（plugin設定）✅</h2></div>
+  <table class="cmp" style="font-size:16px;"><thead><tr><th>フィールド</th><th>既定</th><th>説明</th></tr></thead>
+    <tbody><tr><td>analysis_models</td><td>Quality 3枚</td><td>パネル（1〜8枚）</td></tr>
+    <tr><td>model</td><td>処理モデル</td><td>審査役(judge)</td></tr>
+    <tr><td>max_tool_calls</td><td>8</td><td>検索/取得の上限(1〜16)</td></tr>
+    <tr><td>preset</td><td>なし</td><td>general-high/budget</td></tr>
+    <tr><td>enabled</td><td>true</td><td>falseで無効化</td></tr></tbody></table>
+  <p class="ghost">毎回合議させたいなら tool_choice:"required"。完全停止は enabled:false</p>
   <span class="kick">もう一歩</span><span class="sno">27</span>
 </div>
 
@@ -527,23 +547,23 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <div class="head-row"><span class="secno">08</span><h2>よくある質問</h2></div>
   <div class="faq">
-    <div class="qa"><div class="q">初心者でも使えますか？</div><div class="a">はい、専門知識は不要です（ダミー）</div></div>
-    <div class="qa"><div class="q">無料でどこまでできますか？</div><div class="a">基本機能は無料で試せます（ダミー・本番は確定情報）</div></div>
-    <div class="qa"><div class="q">本当に効果がありますか？</div><div class="a">使い方しだい。断定はできません（誇張・保証は禁止）</div></div>
+    <div class="qa"><div class="q">既存コードを大きく変える？</div><div class="a">いいえ。modelを openrouter/fusion にし plugins を足すだけ ✅</div></div>
+    <div class="qa"><div class="q">どのモデルを選べばいい？</div><div class="a">迷ったら preset（general-high/budget）に任せればOK ✅</div></div>
+    <div class="qa"><div class="q">毎回合議させると高くない？</div><div class="a">人数分かかる。重要な仕事に絞り、軽い処理は単体で 🔶</div></div>
   </div>
   <span class="kick">FAQ</span><span class="sno">28</span>
 </div>
 
-<!-- 29 注意・確度 -->
+<!-- 29 向き不向き（注意スライド転用） -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <div class="head-row"><span class="secno">08</span><h2>読むときの注意</h2></div>
-  <div class="note-box"><h3>⚠️ この資料の確度</h3>
-    <ul><li>✅公式確認済み ／ 🔶一次情報あり ／ ⚠️未確認・推測</li>
-    <li>数値・価格・成果はダミー。本番は出典が取れたものだけ断定で記載</li>
-    <li>「必ず〇〇できる」等の断定保証はしない（誇張禁止）</li>
-    <li>仕様は変わるため、最終確認は公式サイトで</li></ul></div>
-  <span class="kick">注意・確度</span><span class="sno">29</span>
+  <div class="head-row"><span class="secno">08</span><h2>向いている／注意したい場面</h2></div>
+  <div class="ba">
+    <div class="panel after"><span class="tag">向いている</span><ul><li>調査・デューデリ・要約の正確さ重視</li><li>技術/法務の比較・最終確認</li><li>間違いのコストが高い意思決定</li></ul></div>
+    <div class="mid">／</div>
+    <div class="panel before"><span class="tag">注意</span><ul><li>コストが人数分かかる（軽い処理は単体）</li><li>単体より待ち時間が長め</li><li>ベンチ＝自分のタスクではない。要実測</li></ul></div>
+  </div>
+  <span class="kick">向き不向き</span><span class="sno">29</span>
 </div>
 
 <!-- 30 ロードマップ -->
@@ -551,10 +571,10 @@
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <div class="head-row"><span class="secno">08</span><h2>これからの流れ</h2></div>
   <div class="timeline">
-    <div class="row"><span class="tbadge">今</span><div><b>まず触る</b><p>無料で試して感覚をつかむ（ダミー）</p></div></div>
-    <div class="row"><span class="tbadge">1週間</span><div><b>型を作る</b><p>うまくいったやり方を保存</p></div></div>
-    <div class="row"><span class="tbadge">1か月</span><div><b>仕組み化</b><p>繰り返しを任せて時間を作る</p></div></div>
-    <div class="row"><span class="tbadge">その先</span><div><b>実務へ展開</b><p>応用・発信へ（ダミー）</p></div></div>
+    <div class="row"><span class="tbadge">3月末</span><div><b>公開プレビュー</b><p>Fusion を先行公開 🔶（日付は要確認）</p></div></div>
+    <div class="row"><span class="tbadge">6月</span><div><b>一般提供</b><p>2026年6月中旬に提供開始とされる 🔶</p></div></div>
+    <div class="row"><span class="tbadge">今</span><div><b>まず小さく試す</b><p>preset で1問投げて感覚をつかむ</p></div></div>
+    <div class="row"><span class="tbadge">その先</span><div><b>用途別に最適化</b><p>パネル/judgeを自分の仕事に合わせる</p></div></div>
   </div>
   <span class="kick">ロードマップ</span><span class="sno">30</span>
 </div>
@@ -562,11 +582,11 @@
 <!-- 31 まとめ -->
 <div class="slide">
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
-  <p class="eyebrow">まとめ</p><h2 class="stitle">〇〇は<span class="hl">「とりあえず触る」</span>が正解</h2>
-  <ul class="checks" style="max-width:760px;">
-    <li>むずかしくない。話しかけるだけで△△が進む</li>
-    <li>無料で今日から試せる</li>
-    <li>慣れたら本格活用まで広げられる（ダミー）</li>
+  <p class="eyebrow">まとめ</p><h2 class="stitle">Fusionは<span class="hl">「迷う仕事だけ合議」</span>が正解</h2>
+  <ul class="checks" style="max-width:820px;">
+    <li>1質問→複数AI→審査役がまとめる。model を openrouter/fusion にするだけ ✅</li>
+    <li>合議は単体超え。安いモデルでも“約半額”で近フロンティア 🔶</li>
+    <li>軽い処理は単体、調べ物・最終確認は Fusion で使い分け</li>
   </ul>
   <span class="kick">まとめ</span><span class="sno">31</span>
 </div>
@@ -575,9 +595,9 @@
 <div class="slide"><span class="coin" style="top:auto;left:auto;bottom:-42px;right:-36px;"></span>
   <div class="logo"><svg width="118" height="27" style="color:var(--brand)"><use href="#kawaru-logo"/></svg></div>
   <h2 class="stitle">もっと学ぶ</h2>
-  <p class="lead">全文（出典つき）と配布用の1枚資料は概要欄から（ダミー）</p>
+  <p class="lead">全文（出典つき）と配布用の1枚資料は概要欄から</p>
   <span class="pill">チャンネル登録でもっと学ぶ</span>
-  <p class="ghost" style="margin-top:18px;">出典（ダミー）：公式 example.com ／ X x.com/... ／ 本資料は非公式まとめ</p>
+  <p class="ghost" style="margin-top:18px;">出典：公式 openrouter.ai/fusion ／ 公式Docs（plugins/fusion） ／ X @OpenRouter ｜ 本資料は非公式まとめ・確度マーク（✅🔶⚠️）付き</p>
   <span class="kick">CTA・出典</span><span class="sno">32</span>
 </div>
 
